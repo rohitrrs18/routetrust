@@ -12,7 +12,11 @@ import {
   TrafficCone, Maximize2, Route as RouteIcon, Check,
 } from 'lucide-react';
 
-interface Stop { label: string; lat: number; lng: number; }
+interface Stop {
+  label: string;
+  lat: number;
+  lng: number;
+}
 
 export default function PlanJourney() {
   const navigate = useNavigate();
@@ -40,7 +44,7 @@ export default function PlanJourney() {
       const r = await fetchRoutes([origin.lat, origin.lng], [destination.lat, destination.lng]);
       setRoutes(r);
       setSelected(0);
-      setFitKey((k) => k + 1); // refit once routes are drawn
+      setFitKey((k) => k + 1);
     } catch (e) {
       setErr((e as Error).message);
     } finally {
@@ -63,7 +67,6 @@ export default function PlanJourney() {
     navigate('/app/select-driver');
   }
 
-  // Refit whenever both endpoints exist
   const hasBoth = !!origin && !!destination;
 
   const steps = useMemo(
@@ -117,14 +120,22 @@ export default function PlanJourney() {
             <StopInput
               label="Pickup"
               value={origin}
-              onChange={setOrigin}
+              onChange={(v) => {
+                setOrigin(v);
+                setRoutes([]);
+                setSelected(null);
+              }}
               icon={<MapPin size={15} />}
               onFit={() => setFitKey((k) => k + 1)}
             />
             <StopInput
               label="Destination"
               value={destination}
-              onChange={setDestination}
+              onChange={(v) => {
+                setDestination(v);
+                setRoutes([]);
+                setSelected(null);
+              }}
               icon={<Flag size={15} />}
               onFit={() => setFitKey((k) => k + 1)}
             />
@@ -150,7 +161,9 @@ export default function PlanJourney() {
                 <div className="flex items-center justify-between">
                   <div className="text-sm font-semibold">Choose a route</div>
                   <span className="text-xs text-black/50">
-                    {routes.length} alternative{routes.length > 1 ? 's' : ''}
+                    {routes.length === 1
+                      ? '1 route found'
+                      : `${routes.length} routes found`}
                   </span>
                 </div>
 
@@ -181,7 +194,6 @@ export default function PlanJourney() {
           {/* Right: map + controls */}
           <div className="lg:col-span-3">
             <div className="relative rounded-2xl border border-black/10 bg-white shadow-sm overflow-hidden">
-              {/* Map */}
               <RouteMap
                 origin={origin ? [origin.lat, origin.lng] : null}
                 destination={destination ? [destination.lat, destination.lng] : null}
@@ -212,8 +224,7 @@ export default function PlanJourney() {
                   title="Zoom to fit all routes"
                   className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white text-black border border-black/15 hover:bg-black/[0.04] transition-colors shadow-sm"
                 >
-                  <Maximize2 size={14} />
-                  Fit routes
+                  <Maximize2 size={14} /> Fit routes
                 </button>
               </div>
 
