@@ -8,6 +8,14 @@ Unlike a conventional ride-booking experience where passengers have limited cont
 
 ---
 
+## Project Demo
+
+Watch the 3-minute demonstration of RouteTrust, showcasing its core features and working journey workflow.
+
+[**▶&#x20;**](YOUR_GOOGLE_DRIVE_VIDEO_LINK)[https://drive.google.com/file/d/1P0xAJIIKu8RJTWxF1QoUyMZOyyRfFOo\_/view?usp=sharing](https://drive.google.com/file/d/1P0xAJIIKu8RJTWxF1QoUyMZOyyRfFOo_/view?usp=sharing)
+
+---
+
 ## Table of Contents
 
 - [The Problem](#the-problem)
@@ -46,7 +54,7 @@ Some common concerns include:
 
 These issues can affect passenger confidence, particularly when travelling through unfamiliar areas.
 
-## My Approach
+## Our Approach
 
 RouteTrust introduces a passenger-controlled journey experience.
 
@@ -168,26 +176,26 @@ Journey Completion
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| React | Frontend development |
-| TypeScript | Type safety |
-| Vite | Development and build tooling |
-| Tailwind CSS | Interface styling |
-| Supabase | Backend infrastructure |
-| Supabase Auth | Authentication |
-| PostgreSQL | Relational database |
-| Supabase Realtime | Live updates |
-| Row Level Security | Database access control |
-| OSRM | Route planning |
-| Browser Geolocation API | Foreground location tracking |
-| SMS URI | SMS message generation |
+| Technology              | Purpose                       |
+| ----------------------- | ----------------------------- |
+| React                   | Frontend development          |
+| TypeScript              | Type safety                   |
+| Vite                    | Development and build tooling |
+| Tailwind CSS            | Interface styling             |
+| Supabase                | Backend infrastructure        |
+| Supabase Auth           | Authentication                |
+| PostgreSQL              | Relational database           |
+| Supabase Realtime       | Live updates                  |
+| Row Level Security      | Database access control       |
+| OSRM                    | Route planning                |
+| Browser Geolocation API | Foreground location tracking  |
+| SMS URI                 | SMS message generation        |
 
 ---
 
 ## Implementation Status
 
-### Functional core
+### Functional Core
 
 The following functionality is implemented in the current application:
 
@@ -234,7 +242,7 @@ The following functionality is implemented in the current application:
           +--------------------+
                     |
           External Route Service
-                  OSRM
+                   OSRM
 ```
 
 ---
@@ -291,13 +299,13 @@ Location sharing should be transparent and controlled by the passenger.
 
 Some features require native mobile capabilities that ordinary browser applications cannot reliably provide.
 
-| Capability | Current implementation |
-|---|---|
-| Foreground location | Implemented through browser geolocation |
-| Background GPS | Not guaranteed by browser |
-| Automatic background SMS | Not implemented |
-| SMS message generation | Implemented through SMS URI |
-| Reliable background battery notifications | Not implemented |
+| Capability                                | Current Implementation                  |
+| ----------------------------------------- | --------------------------------------- |
+| Foreground location                       | Implemented through browser geolocation |
+| Background GPS                            | Not guaranteed by browser               |
+| Automatic background SMS                  | Not implemented                         |
+| SMS message generation                    | Implemented through SMS URI             |
+| Reliable background battery notifications | Not implemented                         |
 
 These limitations are documented rather than simulated as fully functional features.
 
@@ -384,7 +392,7 @@ VITE_SUPABASE_ANON_KEY=your_supabase_anon_or_publishable_key
 
 Use the actual variable names expected by the application.
 
-**Security notes:**
+**Security Notes:**
 
 - Never commit `.env` files.
 - Never expose the Supabase service-role key in frontend code.
@@ -507,6 +515,6 @@ Choose and add an appropriate open-source license before distributing the projec
 
 ---
 
-**RouteTrust -- Developed by RS**
+**RouteTrust — Developed by RS**
 
 *Your journey. Your choice. Your control.*
